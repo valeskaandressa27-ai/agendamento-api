@@ -2,7 +2,7 @@
 
 API REST desenvolvida em **Java + Spring Boot** para gerenciamento de agendamentos, aplicando os mesmos conceitos de negócio do meu projeto [Appointment Manager](https://appointment-manager-p44n.vercel.app) (originalmente em React/TypeScript/Supabase), agora implementados em backend Java puro.
 
-🔗 **API em produção:** https://agendamento-api-krjz.onrender.com
+🔗 **API em produção (Vercel):** https://agendamento-api-eta.vercel.app
 🔗 **Aplicação (frontend):** [Acessar](https://agendamento-api.lovable.app/clientes)
 
 
@@ -16,7 +16,7 @@ Sistema de agendamento de serviços com três entidades principais: **Cliente**,
 - H2 Database (banco em memória, sem necessidade de configuração externa)
 - JUnit 5 + Mockito (testes unitários)
 - Maven
-- Deploy: Render (Docker)
+- Deploy: Vercel Container Runtime (Dockerfile.vercel)
 
 ## Arquitetura
 ```
@@ -57,6 +57,10 @@ Os testes unitários (`AgendamentoServiceTest`) cobrem:
 Rodar os testes:
 ## Como rodar localmente
 A aplicação sobe em `http://localhost:8080`. O console do H2 fica disponível em `http://localhost:8080/h2-console`.
+
+## Deploy e observações de produção
+
+A API está publicada na Vercel usando o Container Runtime e o `Dockerfile.vercel`. O banco atual é H2 em memória, adequado para demonstração: os registros são voláteis e podem ser perdidos quando a instância reiniciar ou escalar para zero. Para uso real, configure PostgreSQL persistente.
 
 ## Próximos passos
 
