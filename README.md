@@ -2,7 +2,7 @@
 
 API REST desenvolvida em **Java + Spring Boot** para gerenciamento de agendamentos, aplicando os mesmos conceitos de negócio do meu projeto [Appointment Manager](https://appointment-manager-p44n.vercel.app) (originalmente em React/TypeScript/Supabase), agora implementados em backend Java puro.
 
-🔗 **API em produção (Vercel):** https://agendamento-api-eta.vercel.app
+🔗 **API em produção (Vercel):** https://agendamento-api-eta.vercel.app/api/clientes
 🔗 **Aplicação (frontend):** [Acessar](https://agendamento-api.lovable.app/clientes)
 
 
