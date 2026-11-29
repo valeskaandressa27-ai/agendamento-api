@@ -13,7 +13,7 @@ Sistema de agendamento de serviços com três entidades principais: **Cliente**,
 - Java 17
 - Spring Boot 3
 - Spring Data JPA
-- H2 Database (banco em memória, sem necessidade de configuração externa)
+- PostgreSQL 17 (Neon), com persistência de dados
 - JUnit 5 + Mockito (testes unitários)
 - Maven
 - Deploy: Vercel Container Runtime (Dockerfile.vercel)
@@ -56,11 +56,11 @@ Os testes unitários (`AgendamentoServiceTest`) cobrem:
 
 Rodar os testes:
 ## Como rodar localmente
-A aplicação sobe em `http://localhost:8080`. O console do H2 fica disponível em `http://localhost:8080/h2-console`.
+A aplicação sobe em `http://localhost:8080`. Configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` no ambiente. O schema padrão é `agendamento`.
 
 ## Deploy e observações de produção
 
-A API está publicada na Vercel usando o Container Runtime e o `Dockerfile.vercel`. O banco atual é H2 em memória, adequado para demonstração: os registros são voláteis e podem ser perdidos quando a instância reiniciar ou escalar para zero. Para uso real, configure PostgreSQL persistente.
+A API está publicada na Vercel usando o Container Runtime e o `Dockerfile.vercel`. A aplicação utiliza PostgreSQL persistente hospedado no Neon. As credenciais são configuradas como variáveis de ambiente na Vercel; nenhum segredo deve ser versionado no repositório.
 
 ## Próximos passos
 
